@@ -3,27 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aplikasi To-Do List</title>
+  <title>To Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Daftar Tugas</h1>
-    <p id="info-jumlah" class="info-jumlah">Belum ada tugas.</p>
+  <main class="outer-card">
+    <div class="paper-stack">
+      <!-- Garis tepi belakang & siku 3D -->
+      <div class="paper-back" aria-hidden="true"></div>
+      <div class="bevel bevel-tl" aria-hidden="true"></div>
+      <div class="bevel bevel-bl" aria-hidden="true"></div>
+      <div class="bevel bevel-br" aria-hidden="true"></div>
 
-    <form id="form-todo" class="form-todo">
-      <input
-        type="text"
-        id="input-tugas"
-        placeholder="Tulis tugas baru..."
-        autocomplete="off"
-      >
-      <button type="submit" class="btn-tambah">Tambah</button>
-    </form>
+      <!-- Lembar utama notepad -->
+      <section class="paper-face">
+        <div class="paper-top" aria-hidden="true">
+          <span class="top-rule"></span>
+          <span class="top-dot"></span>
+          <svg class="sparkles" width="76" height="30" viewBox="0 0 76 30" fill="none">
+            <path d="M12 7 Q12 15 17.5 15 Q12 15 12 23 Q12 15 6.5 15 Q12 15 12 7 Z" fill="#262523"/>
+            <path d="M38 1 Q38 15 48 15 Q38 15 38 29 Q38 15 28 15 Q38 15 38 1 Z" fill="#262523"/>
+            <path d="M64 7 Q64 15 69.5 15 Q64 15 64 23 Q64 15 58.5 15 Q64 15 64 7 Z" fill="#262523"/>
+          </svg>
+          <span class="top-dot"></span>
+          <span class="top-rule"></span>
+        </div>
 
-    <p id="pesan-error" class="pesan-error" aria-live="polite"></p>
+        <header class="header">
+          <h1>To Do List</h1>
+          <p id="info-jumlah" class="info-jumlah">Belum ada catatan tugas</p>
+        </header>
 
-    <ul id="daftar-tugas" class="daftar-tugas"></ul>
+        <form id="form-todo" class="form-todo">
+          <input
+            type="text"
+            id="input-tugas"
+            placeholder="Tulis tugas barumu di sini..."
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-tambah">+ Tambah</button>
+        </form>
+
+        <p id="pesan-error" class="pesan-error" aria-live="polite"></p>
+
+        <ul id="daftar-tugas" class="daftar-tugas"></ul>
+
+        <!-- Garis bantu kertas kosong agar tampil seperti notepad saat belum ada item -->
+        <div id="kertas-kosong" class="kertas-kosong" aria-hidden="true">
+          <div class="baris-kosong">
+            <span class="kotak-kosong"></span>
+            <span class="garis-kosong teks-kosong">Belum ada tugas. Mulai tulis di atas...</span>
+          </div>
+          <div class="baris-kosong">
+            <span class="kotak-kosong"></span>
+            <span class="garis-kosong"></span>
+          </div>
+          <div class="baris-kosong">
+            <span class="kotak-kosong"></span>
+            <span class="garis-kosong"></span>
+          </div>
+          <div class="baris-kosong">
+            <span class="kotak-kosong"></span>
+            <span class="garis-kosong"></span>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script src="script.js"></script>

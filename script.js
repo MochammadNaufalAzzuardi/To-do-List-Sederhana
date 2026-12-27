@@ -3,23 +3,26 @@ const inputTugas = document.getElementById('input-tugas');
 const daftarTugas = document.getElementById('daftar-tugas');
 const pesanError = document.getElementById('pesan-error');
 const infoJumlah = document.getElementById('info-jumlah');
+const kertasKosong = document.getElementById('kertas-kosong');
 
-// Bonus: memperbarui ringkasan jumlah tugas tersisa
-function perbaruiRingkasan() {
+// Perbarui ringkasan jumlah tugas & visibilitas baris kosong notepad
+function perbaruiTampilan() {
   const semuaItem = daftarTugas.querySelectorAll('.todo-item');
   const itemSelesai = daftarTugas.querySelectorAll('.todo-item.selesai');
   const tersisa = semuaItem.length - itemSelesai.length;
 
+  kertasKosong.classList.toggle('hidden', semuaItem.length > 0);
+
   if (semuaItem.length === 0) {
-    infoJumlah.textContent = 'Belum ada tugas.';
+    infoJumlah.textContent = 'Belum ada catatan tugas';
   } else if (tersisa === 0) {
-    infoJumlah.textContent = `Semua tugas selesai (${semuaItem.length} tugas)!`;
+    infoJumlah.textContent = `Semua selesai (${semuaItem.length} tugas) — mantap!`;
   } else {
-    infoJumlah.textContent = `${tersisa} tugas tersisa dari ${semuaItem.length} tugas`;
+    infoJumlah.textContent = `${tersisa} tugas tersisa dari ${semuaItem.length} catatan`;
   }
 }
 
-// Membuat elemen <li> satu tugas menggunakan createElement & appendChild
+// Membuat elemen <li> satu tugas memakai createElement & appendChild
 function buatElemenTugas(teks) {
   const li = document.createElement('li');
   li.classList.add('todo-item');
@@ -40,16 +43,16 @@ function buatElemenTugas(teks) {
   tombolHapus.classList.add('btn-hapus');
   tombolHapus.textContent = 'Hapus';
 
-  // Tandai selesai / batal selesai memakai classList.toggle
+  // Tandai selesai / batal memakai classList.toggle
   checkbox.addEventListener('change', function () {
     li.classList.toggle('selesai', checkbox.checked);
-    perbaruiRingkasan();
+    perbaruiTampilan();
   });
 
   // Hapus tugas memakai .remove()
   tombolHapus.addEventListener('click', function () {
     li.remove();
-    perbaruiRingkasan();
+    perbaruiTampilan();
   });
 
   label.appendChild(checkbox);
@@ -66,9 +69,8 @@ formTodo.addEventListener('submit', function (event) {
 
   const teksTugas = inputTugas.value.trim();
 
-  // Cegah penambahan input kosong atau hanya spasi
   if (teksTugas === '') {
-    pesanError.textContent = 'Tugas tidak boleh kosong.';
+    pesanError.textContent = 'Isi dulu tugasnya sebelum ditambahkan.';
     inputTugas.focus();
     return;
   }
@@ -78,18 +80,16 @@ formTodo.addEventListener('submit', function (event) {
   const itemBaru = buatElemenTugas(teksTugas);
   daftarTugas.appendChild(itemBaru);
 
-  // Kosongkan input otomatis setelah berhasil ditambahkan
   inputTugas.value = '';
   inputTugas.focus();
 
-  perbaruiRingkasan();
+  perbaruiTampilan();
 });
 
-// Hilangkan pesan error begitu pengguna mulai mengetik
 inputTugas.addEventListener('input', function () {
   if (pesanError.textContent !== '') {
     pesanError.textContent = '';
   }
 });
 
-perbaruiRingkasan();
+perbaruiTampilan();

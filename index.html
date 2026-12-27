@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Daftar Tugas</h1>
+    <p id="info-jumlah" class="info-jumlah">Belum ada tugas.</p>
+
+    <form id="form-todo" class="form-todo">
+      <input
+        type="text"
+        id="input-tugas"
+        placeholder="Tulis tugas baru..."
+        autocomplete="off"
+      >
+      <button type="submit" class="btn-tambah">Tambah</button>
+    </form>
+
+    <p id="pesan-error" class="pesan-error" aria-live="polite"></p>
+
+    <ul id="daftar-tugas" class="daftar-tugas"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
